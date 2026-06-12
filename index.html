@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maicao Digital | Edge AI Carraipía - Agrotech para La Guajira</title>
+    <meta name="description"
+        content="Detección automatizada offline de fitopatologías en cultivos de melón. Inteligencia Artificial al borde para la seguridad alimentaria en el clima árido de La Guajira.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030712',
+                            panel: '#0f172a',
+                            panelLight: '#1e293b',
+                            accent: '#06b6d4',      /* Cyan - Inteligencia Artificial */
+                            accentGreen: '#10b981', /* Esmeralda - Agricultura */
+                            glow: 'rgba(6, 182, 212, 0.15)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Customizations & Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-hover:hover {
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.2);
+            transform: translateY(-4px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Scroll Animations Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 150ms;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 300ms;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 450ms;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-dark text-slate-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Ambient Glow Backgrounds -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+        <div
+            class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-cyan-900/10 blur-[120px] animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-emerald-900/10 blur-[120px] animate-pulse-slow"
+            style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-panel border-b border-white/5 py-4"
+        id="mainHeader">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div
+                    class="h-10 w-10 rounded-xl bg-gradient-to-tr from-brand-accent to-brand-accentGreen flex items-center justify-center text-brand-dark font-bold text-lg shadow-lg shadow-brand-accent/20">
+                    M
+                </div>
+                <div class="flex flex-col">
+                    <span
+                        class="font-display font-bold text-white text-lg tracking-wide leading-none group-hover:text-brand-accent transition-colors">Maicao
+                        Digital</span>
+                    <span class="text-xs text-slate-400 font-mono tracking-widest mt-0.5">EDGE AI CARRAIPÍA</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#inicio" class="hover:text-brand-accent transition-colors">Inicio</a>
+                <a href="#problema" class="hover:text-brand-accent transition-colors">El Problema</a>
+                <a href="#tecnologia" class="hover:text-brand-accent transition-colors">Tecnología</a>
+                <a href="#impacto" class="hover:text-brand-accent transition-colors">Impacto</a>
+                <a href="#equipo" class="hover:text-brand-accent transition-colors">Equipo</a>
+                <a href="#contacto"
+                    class="px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-accent to-brand-accentGreen text-brand-dark font-semibold hover:shadow-lg hover:shadow-brand-accent/30 hover:scale-105 transition-all">
+                    Contactar
+                </a>
+            </nav>
+
+            <!-- Mobile Hamburger -->
+            <button class="md:hidden text-slate-300 focus:outline-none" id="mobileMenuBtn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div class="hidden md:hidden absolute top-full left-0 w-full bg-brand-panel/95 backdrop-blur-lg border-b border-white/5 p-6 flex flex-col space-y-4"
+            id="mobileMenu">
+            <a href="#inicio"
+                class="mobile-nav-link text-lg text-slate-300 hover:text-brand-accent py-2 transition-colors">Inicio</a>
+            <a href="#problema"
+                class="mobile-nav-link text-lg text-slate-300 hover:text-brand-accent py-2 transition-colors">El
+                Problema</a>
+            <a href="#tecnologia"
+                class="mobile-nav-link text-lg text-slate-300 hover:text-brand-accent py-2 transition-colors">Tecnología</a>
+            <a href="#impacto"
+                class="mobile-nav-link text-lg text-slate-300 hover:text-brand-accent py-2 transition-colors">Impacto</a>
+            <a href="#equipo"
+                class="mobile-nav-link text-lg text-slate-300 hover:text-brand-accent py-2 transition-colors">Equipo</a>
+            <a href="#contacto"
+                class="mobile-nav-link block text-center py-3 rounded-xl bg-gradient-to-r from-brand-accent to-brand-accentGreen text-brand-dark font-semibold shadow-lg shadow-brand-accent/20">
+                Invertir / Contactar
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen pt-32 pb-20 flex items-center z-10">
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Hero Left: Pitching Copywriting -->
+            <div class="lg:col-span-7 space-y-6 reveal">
+                <div
+                    class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-brand-accent tracking-wide uppercase">
+                    <span class="flex h-2.5 w-2.5 relative">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-accent"></span>
+                    </span>
+                    <span>Agrotech / Edge AI Offline</span>
+                </div>
+
+                <h1
+                    class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-tight">
+                    Llevando Inteligencia Artificial al <span
+                        class="bg-gradient-to-r from-brand-accent to-brand-accentGreen bg-clip-text text-transparent">Borde
+                        del Campo</span> Colombiano
+                </h1>
+
+                <p class="text-lg text-slate-300 leading-relaxed max-w-xl">
+                    Detección automatizada offline de fitopatologías para proteger la seguridad alimentaria en el clima
+                    árido y desafiante de La Guajira.
+                </p>
+
+                <!-- Value metrics snippet -->
+                <div class="grid grid-cols-3 gap-4 py-4 border-y border-white/5 max-w-xl">
+                    <div>
+                        <div class="text-2xl font-bold text-brand-accent">0%</div>
+                        <div class="text-xs text-slate-400">Internet requerido</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-brand-accentGreen">&lt;50ms</div>
+                        <div class="text-xs text-slate-400">Tiempo de inferencia</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-white">98%</div>
+                        <div class="text-xs text-slate-400">Precisión en campo</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div
+                    class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 pt-2">
+                    <a href="#problema"
+                        class="px-8 py-4 rounded-full bg-gradient-to-r from-brand-accent to-brand-accentGreen text-brand-dark font-bold text-center hover:shadow-lg hover:shadow-brand-accent/30 hover:scale-[1.02] transition-all flex items-center justify-center space-x-2">
+                        <span>Conoce el Proyecto</span>
+                        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#contacto"
+                        class="px-8 py-4 rounded-full border border-white/10 text-white font-semibold text-center hover:bg-white/5 hover:border-brand-accent/40 transition-all flex items-center justify-center space-x-2">
+                        <span>Contactar al Equipo</span>
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Right: Interactive Visual (Image and Overlay Tech Graphics) -->
+            <div class="lg:col-span-5 relative reveal reveal-delay-2 flex justify-center">
+                <div class="relative w-full max-w-md h-auto">
+                    <!-- Tech decoration glow behind image -->
+                    <div
+                        class="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-brand-accent to-brand-accentGreen opacity-30 blur-2xl animate-pulse-slow z-0">
+                    </div>
+
+                    <!-- Main Image frame -->
+                    <div
+                        class="relative z-10 rounded-2xl overflow-hidden border border-white/10 glass-panel shadow-2xl">
+                        <img src="assets/edge_ai_guajira_mockup.png" alt="Edge AI Guajira Crop Scan App Mockup"
+                            class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
+
+                        <!-- Floating Tech Card Overlay -->
+                        <div
+                            class="absolute bottom-4 left-4 right-4 bg-brand-dark/90 backdrop-blur-md border border-white/10 p-4 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="p-2 rounded-lg bg-brand-accent/20 text-brand-accent">
+                                    <i data-lucide="cpu" class="w-6 h-6 animate-pulse"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white">Edge Node: Carraipía</h4>
+                                    <p class="text-xs text-slate-400">Red Neuronal Cuantizada</p>
+                                </div>
+                            </div>
+                            <span
+                                class="px-2 py-1 bg-brand-accentGreen/20 text-brand-accentGreen rounded text-xs font-mono font-bold">ACTIVO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- El Problema (Sección de Dolor) -->
+    <section id="problema" class="py-24 bg-brand-panel/30 border-y border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <span class="text-sm font-semibold text-brand-accentGreen tracking-wider uppercase">El Escenario
+                    Real</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">La Realidad del Agricultor en La
+                    Guajira</h2>
+                <p class="text-slate-400 mt-4">
+                    La producción de melón y otros cultivos en Carraipía enfrenta retos extremos que las soluciones
+                    tecnológicas convencionales no logran resolver.
+                </p>
+            </div>
+
+            <!-- Problem Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Card 1 -->
+                <div class="glass-panel glass-panel-hover p-8 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center mb-6">
+                        <i data-lucide="trending-down" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Pérdida Crítica de Cultivos</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        La detección tardía de plagas y fitopatologías reduce hasta en un 40% el rendimiento anual de
+                        las cosechas locales, impactando severamente el sustento familiar.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel glass-panel-hover p-8 rounded-2xl reveal reveal-delay-1">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-6">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Aislamiento Técnico</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        La falta de asistencia técnica agronómica oportuna en áreas rurales dispersas impide a los
+                        agricultores diagnosticar enfermedades con precisión y rapidez.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel glass-panel-hover p-8 rounded-2xl reveal reveal-delay-2">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-6">
+                        <i data-lucide="wifi-off" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Brecha Digital Extrema</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        La cobertura móvil e internet son nulas o deficientes en Carraipía, haciendo inviable el uso de
+                        aplicaciones tradicionales basadas en almacenamiento o procesamiento en la nube.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- La Solución / Tecnología (Nuestra Tecnología) -->
+    <section id="tecnologia" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+                <!-- Left: Technology Explanation -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <span class="text-sm font-semibold text-brand-accent tracking-wider uppercase">Nuestra
+                        Tecnología</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">
+                        Edge AI: Inteligencia Artificial que no Requiere Nube
+                    </h2>
+                    <p class="text-slate-300">
+                        Hemos optimizado redes neuronales profundas mediante técnicas avanzadas de <strong>cuantización
+                            de enteros</strong> y <strong>poda de pesos (pruning)</strong>, permitiendo ejecutar modelos
+                        de visión por computadora directamente en el hardware de teléfonos celulares de gama baja.
+                    </p>
+
+                    <!-- Core advantages -->
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-1 p-1 rounded-full bg-brand-accent/20 text-brand-accent">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Redes Neuronales Convolucionales (CNN)</h4>
+                                <p class="text-xs text-slate-400">Modelos entrenados específicamente con base de datos
+                                    de fitopatologías locales para garantizar máxima precisión en el melón guajiro.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-1 p-1 rounded-full bg-brand-accent/20 text-brand-accent">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Inferencia local a &lt; 50ms</h4>
+                                <p class="text-xs text-slate-400">Detección ultrarrápida sin latencia y con bajo consumo
+                                    de batería en smartphones comunes del sector rural.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-1 p-1 rounded-full bg-brand-accent/20 text-brand-accent">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Cero consumo de datos móviles</h4>
+                                <p class="text-xs text-slate-400">Toda la inferencia ocurre en el procesador del
+                                    dispositivo, garantizando servicio sin cobertura.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Offline Simulator -->
+                <div class="lg:col-span-6 reveal reveal-delay-2">
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-brand-accent/20 relative">
+                        <div
+                            class="absolute -top-3 right-4 px-3 py-1 bg-brand-accent text-brand-dark text-[10px] font-bold tracking-widest rounded-full uppercase">
+                            Simulador Interactivo
+                        </div>
+
+                        <h3 class="text-lg font-bold text-white mb-2 flex items-center space-x-2">
+                            <span>Prueba el Diagnóstico Edge AI</span>
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-6">
+                            Interactúa para simular cómo opera nuestra tecnología con o sin conexión a internet en La
+                            Guajira.
+                        </p>
+
+                        <!-- Toggle Offline/Online -->
+                        <div
+                            class="flex items-center justify-between p-3 bg-brand-dark/60 rounded-xl mb-6 border border-white/5">
+                            <span class="text-sm font-semibold text-slate-300">Conectividad de red en campo:</span>
+                            <button id="connectivityBtn"
+                                class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 font-mono text-xs font-bold border border-red-500/30 transition-all">
+                                <i data-lucide="wifi-off" class="w-4 h-4" id="connIcon"></i>
+                                <span id="connText">OFFLINE (Modo Campo)</span>
+                            </button>
+                        </div>
+
+                        <!-- Selector of Leaf Images -->
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <button onclick="selectLeaf('sano')" id="btnLeafSano"
+                                class="leaf-select-btn p-2 border border-brand-accentGreen text-xs rounded-xl bg-brand-accentGreen/10 text-white font-medium hover:bg-brand-accentGreen/20 transition-all flex flex-col items-center">
+                                <div
+                                    class="w-12 h-12 bg-emerald-900/50 rounded-lg flex items-center justify-center text-brand-accentGreen mb-2">
+                                    <i data-lucide="check-circle" class="w-6 h-6"></i>
+                                </div>
+                                Melón Sano
+                            </button>
+                            <button onclick="selectLeaf('mildiu')" id="btnLeafMildiu"
+                                class="leaf-select-btn p-2 border border-white/10 text-xs rounded-xl bg-brand-panel hover:bg-white/5 transition-all flex flex-col items-center">
+                                <div
+                                    class="w-12 h-12 bg-amber-900/30 rounded-lg flex items-center justify-center text-amber-400 mb-2">
+                                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                                </div>
+                                Mildiu Polv.
+                            </button>
+                            <button onclick="selectLeaf('mosca')" id="btnLeafMosca"
+                                class="leaf-select-btn p-2 border border-white/10 text-xs rounded-xl bg-brand-panel hover:bg-white/5 transition-all flex flex-col items-center">
+                                <div
+                                    class="w-12 h-12 bg-red-900/30 rounded-lg flex items-center justify-center text-red-400 mb-2">
+                                    <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                                </div>
+                                Mosca Blanca
+                            </button>
+                        </div>
+
+                        <!-- Scanning Visual Box -->
+                        <div
+                            class="relative w-full aspect-video bg-slate-900 rounded-2xl overflow-hidden border border-white/10 flex items-center justify-center">
+                            <!-- Bounding box simulation -->
+                            <div id="scanBox"
+                                class="absolute hidden border-2 border-brand-accent rounded-lg p-2 text-center transition-all duration-300">
+                                <span id="boxLabel"
+                                    class="absolute -top-6 left-0 px-2 py-0.5 bg-brand-accent text-brand-dark text-[10px] font-mono font-extrabold rounded">Cargando...</span>
+                            </div>
+
+                            <div id="loadingOverlay"
+                                class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm hidden flex-col items-center justify-center z-20">
+                                <div
+                                    class="w-8 h-8 rounded-full border-2 border-brand-accent border-t-transparent animate-spin mb-3">
+                                </div>
+                                <span class="text-xs text-slate-300">Conectando con la nube...</span>
+                            </div>
+
+                            <div id="scanMsg" class="text-center p-4">
+                                <i data-lucide="camera" class="w-8 h-8 text-slate-500 mx-auto mb-2 animate-bounce"></i>
+                                <p class="text-xs text-slate-400">Haz clic en un cultivo arriba para iniciar inferencia
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Diagnostic Output -->
+                        <div class="mt-6 p-4 rounded-xl bg-brand-dark/40 border border-white/5">
+                            <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                                <span>RESULTADO DEL DIAGNÓSTICO:</span>
+                                <span id="perfLatency" class="font-mono text-brand-accent font-bold">- ms</span>
+                            </div>
+                            <div class="text-sm font-semibold text-white" id="diagnosticText">
+                                Selecciona una muestra para escanear
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2" id="actionRec">
+                                Recomendación agronómica: -
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Impacto y Escalabilidad (Por qué invertir) -->
+    <section id="impacto" class="py-24 bg-brand-panel/30 border-y border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <span class="text-sm font-semibold text-brand-accent tracking-wider uppercase">Retorno e Impacto</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">¿Por Qué Invertir en Edge AI
+                    Carraipía?</h2>
+                <p class="text-slate-400 mt-4">
+                    Un modelo Agrotech escalable, de alto impacto social, que optimiza la eficiencia de los recursos
+                    agrícolas y fomenta la sustentabilidad alimentaria.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Impact Metric 1 -->
+                <div class="glass-panel glass-panel-hover p-8 rounded-2xl text-center reveal">
+                    <div
+                        class="w-14 h-14 rounded-full bg-brand-accentGreen/10 text-brand-accentGreen flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="droplet" class="w-7 h-7"></i>
+                    </div>
+                    <div class="text-4xl font-extrabold text-white mb-2 font-display">-35%</div>
+                    <h3 class="text-lg font-bold text-slate-200 mb-3">Reducción de Agroquímicos</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Evitamos la aplicación preventiva a ciegas mediante un diagnóstico quirúrgico y localizado de
+                        plagas en campo.
+                    </p>
+                </div>
+
+                <!-- Impact Metric 2 -->
+                <div class="glass-panel glass-panel-hover p-8 rounded-2xl text-center reveal reveal-delay-1">
+                    <div
+                        class="w-14 h-14 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <div class="text-4xl font-extrabold text-white mb-2 font-display">+25%</div>
+                    <h3 class="text-lg font-bold text-slate-200 mb-3">Aumento de Rendimiento</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Control preventivo temprano que protege la salud de las plantaciones e incrementa el rendimiento
+                        del melón cosechado.
+                    </p>
+                </div>
+
+                <!-- Impact Metric 3 -->
+                <div class="glass-panel glass-panel-hover p-8 rounded-2xl text-center reveal reveal-delay-2">
+                    <div
+                        class="w-14 h-14 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="trending-up" class="w-7 h-7"></i>
+                    </div>
+                    <div class="text-4xl font-extrabold text-white mb-2 font-display">10x</div>
+                    <h3 class="text-lg font-bold text-slate-200 mb-3">Modelo Escalable</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Arquitectura de software aplicable a otros cultivos prioritarios en la región Caribe como yuca,
+                        maíz y plátano.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Interactive ROI Calculator for Investors -->
+            <div class="mt-16 glass-panel p-8 rounded-3xl border border-white/5 max-w-4xl mx-auto reveal">
+                <h3 class="text-2xl font-bold text-white mb-6 text-center">Calculadora de Impacto Estimado</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="text-slate-300">Hectáreas de Cultivo a Beneficiar</span>
+                                <span id="hectareVal" class="text-brand-accent font-bold">100 Ha</span>
+                            </div>
+                            <input type="range" id="hectares" min="10" max="1000" value="100"
+                                class="w-full h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-brand-accent">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="text-slate-300">Costo Promedio Agroquímicos/Ha (USD)</span>
+                                <span id="costVal" class="text-brand-accent font-bold">$400</span>
+                            </div>
+                            <input type="range" id="cost" min="100" max="1500" value="400" step="50"
+                                class="w-full h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-brand-accent">
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-dark/40 border border-white/5 p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">Ahorros y
+                                Beneficios Anuales Proyectados</h4>
+                            <div class="space-y-4">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-slate-300">Ahorro en agroquímicos:</span>
+                                    <span id="savedAgro" class="text-lg font-bold text-brand-accentGreen">$14,000
+                                        USD</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-slate-300">Pérdida de cultivo evitada:</span>
+                                    <span id="savedLoss" class="text-lg font-bold text-brand-accent">$10,000 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-white/5 pt-4 mt-4 flex justify-between items-center">
+                            <span class="text-xs font-semibold text-slate-400">Retorno Social Estimado</span>
+                            <span
+                                class="text-xs font-mono font-bold text-emerald-400 px-2 py-1 bg-emerald-500/10 rounded-full">Alto
+                                Impacto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- El Equipo -->
+    <section id="equipo" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <span class="text-sm font-semibold text-brand-accent tracking-wider uppercase">Talento Humano</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">El Equipo Detrás del Proyecto
+                </h2>
+                <p class="text-slate-400 mt-4">
+                    Desarrollado y respaldado por la investigación académica en Ingeniería de Sistemas en la
+                    <strong>Universidad de La Guajira</strong>.
+                </p>
+            </div>
+
+            <!-- Team Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+                <!-- Member 1 -->
+                <div class="glass-panel p-6 rounded-2xl text-center reveal">
+                    <div
+                        class="w-24 h-24 rounded-full bg-slate-900 border border-brand-accent/30 mx-auto mb-4 flex items-center justify-center text-brand-accent text-2xl font-bold font-display">
+                        JC
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Jesús Alberto Cárdenas</h3>
+                    <p class="text-xs text-brand-accent font-mono tracking-widest uppercase mt-1">Investigador &
+                        Desarrollador</p>
+                    <p class="text-slate-400 text-xs mt-3">Ingeniero de Sistemas de la Universidad de La Guajira
+                        enfocado en soluciones de Visión Artificial al borde.</p>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="glass-panel p-6 rounded-2xl text-center reveal reveal-delay-1">
+                    <div
+                        class="w-24 h-24 rounded-full bg-slate-900 border border-brand-accentGreen/30 mx-auto mb-4 flex items-center justify-center text-brand-accentGreen text-2xl font-bold font-display">
+                        WC
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Willian De Jesús Cardeño</h3>
+                    <p class="text-xs text-brand-accentGreen font-mono tracking-widest uppercase mt-1">Investigador &
+                        Desarrollador</p>
+                    <p class="text-slate-400 text-xs mt-3">Ingeniero de Sistemas especialista en optimización, poda y
+                        cuantización de Redes Neuronales Convolucionales.</p>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="glass-panel p-6 rounded-2xl text-center reveal reveal-delay-2">
+                    <div
+                        class="w-24 h-24 rounded-full bg-slate-900 border border-brand-accent/30 mx-auto mb-4 flex items-center justify-center text-brand-accent text-2xl font-bold font-display">
+                        JS
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Jaider Andres Suarez</h3>
+                    <p class="text-xs text-brand-accent font-mono tracking-widest uppercase mt-1">Investigador &
+                        Desarrollador</p>
+                    <p class="text-slate-400 text-xs mt-3">Ingeniero de Sistemas líder en el despliegue del sistema
+                        integrado móvil y el desarrollo del pipeline de datos.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contacto / Inversión (Call to Action final) -->
+    <section id="contacto" class="py-24 bg-brand-panel/30 border-t border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+                <!-- Contact info left -->
+                <div class="lg:col-span-5 space-y-8 reveal">
+                    <div>
+                        <span class="text-sm font-semibold text-brand-accent tracking-wider uppercase">Inversión y
+                            Alianzas</span>
+                        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">¿Listo para Impulsar el
+                            Agrotech?</h2>
+                        <p class="text-slate-400 mt-4 leading-relaxed">
+                            Buscamos alianzas estratégicas con cooperativas agrarias, inversionistas de impacto y
+                            entidades gubernamentales para masificar nuestra tecnología en La Guajira y toda Colombia.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-brand-accent/10 text-brand-accent flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs text-slate-400 font-semibold uppercase">Llámanos directamente</h4>
+                                <a href="tel:+573000000000"
+                                    class="text-sm font-bold text-white hover:text-brand-accent transition-colors">+57
+                                    300 000 0000</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-brand-accentGreen/10 text-brand-accentGreen flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs text-slate-400 font-semibold uppercase">Escríbenos un correo</h4>
+                                <a href="mailto:jaide.suarez@ejemplo.com"
+                                    class="text-sm font-bold text-white hover:text-brand-accentGreen transition-colors">jaide.suarez@ejemplo.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs text-slate-400 font-semibold uppercase">Ubicación</h4>
+                                <span class="text-sm text-white font-semibold">Universidad de La Guajira, Sede -
+                                    Maicao, Colombia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact form right -->
+                <div class="lg:col-span-7 reveal reveal-delay-2">
+                    <div class="glass-panel p-8 rounded-3xl border border-white/5">
+
+                        <!-- Using Formspree placeholder or local mailto action structure -->
+                        <form id="investorForm" action="https://formspree.io/f/placeholder_id" method="POST"
+                            class="space-y-6">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name"
+                                        class="block text-xs font-semibold text-slate-400 uppercase mb-2">Nombre
+                                        Completo</label>
+                                    <input type="text" id="name" name="name" required
+                                        class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all">
+                                </div>
+                                <div>
+                                    <label for="company"
+                                        class="block text-xs font-semibold text-slate-400 uppercase mb-2">Empresa /
+                                        Fondo</label>
+                                    <input type="text" id="company" name="company"
+                                        class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="email"
+                                    class="block text-xs font-semibold text-slate-400 uppercase mb-2">Correo
+                                    Electrónico</label>
+                                <input type="email" id="email" name="email" required
+                                    class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all">
+                            </div>
+
+                            <div>
+                                <label for="message"
+                                    class="block text-xs font-semibold text-slate-400 uppercase mb-2">Mensaje</label>
+                                <textarea id="message" name="message" rows="4" required
+                                    class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-accent to-brand-accentGreen text-brand-dark font-bold text-center hover:shadow-lg hover:shadow-brand-accent/20 transition-all flex items-center justify-center space-x-2">
+                                <span>Enviar Mensaje</span>
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </button>
+                        </form>
+
+                        <div id="formFeedback"
+                            class="hidden mt-4 p-4 bg-emerald-500/10 text-brand-accentGreen text-sm rounded-xl border border-brand-accentGreen/20 text-center font-medium">
+                            ¡Gracias por tu mensaje! El equipo se pondrá en contacto a la brevedad.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 relative z-10 bg-brand-dark">
+        <div
+            class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between text-slate-400 text-sm">
+            <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                <div
+                    class="h-8 w-8 rounded-lg bg-gradient-to-tr from-brand-accent to-brand-accentGreen flex items-center justify-center text-brand-dark font-bold text-sm">
+                    M
+                </div>
+                <span class="font-display font-semibold text-white tracking-wide">Maicao Digital</span>
+            </div>
+
+            <p class="text-center md:text-left mb-6 md:mb-0">
+                &copy; 2026 Proyecto Maicao Digital / Edge AI Carraipía. Respaldado por la Universidad de La Guajira.
+            </p>
+
+            <div class="flex space-x-6">
+                <a href="#inicio" class="hover:text-brand-accent transition-colors">Inicio</a>
+                <a href="#problema" class="hover:text-brand-accent transition-colors">Problema</a>
+                <a href="#tecnologia" class="hover:text-brand-accent transition-colors">Tecnología</a>
+                <a href="#contacto" class="hover:text-brand-accent transition-colors">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu on click nav links
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Header Background on Scroll
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('py-3');
+                header.classList.remove('py-4');
+                header.style.backgroundColor = 'rgba(3, 7, 18, 0.9)';
+            } else {
+                header.classList.add('py-4');
+                header.classList.remove('py-3');
+                header.style.backgroundColor = 'rgba(15, 23, 42, 0.75)';
+            }
+        });
+
+        // Intersection Observer for Scroll Animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Interactive Edge AI Offline Simulator
+        let isOffline = true;
+        const connectivityBtn = document.getElementById('connectivityBtn');
+        const connIcon = document.getElementById('connIcon');
+        const connText = document.getElementById('connText');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const scanBox = document.getElementById('scanBox');
+        const boxLabel = document.getElementById('boxLabel');
+        const scanMsg = document.getElementById('scanMsg');
+
+        const perfLatency = document.getElementById('perfLatency');
+        const diagnosticText = document.getElementById('diagnosticText');
+        const actionRec = document.getElementById('actionRec');
+
+        connectivityBtn.addEventListener('click', () => {
+            isOffline = !isOffline;
+            if (isOffline) {
+                connectivityBtn.className = "flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 font-mono text-xs font-bold border border-red-500/30 transition-all";
+                connIcon.setAttribute('data-lucide', 'wifi-off');
+                connText.innerText = "OFFLINE (Modo Campo)";
+            } else {
+                connectivityBtn.className = "flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold border border-emerald-500/30 transition-all";
+                connIcon.setAttribute('data-lucide', 'wifi');
+                connText.innerText = "ONLINE (Nube Activa)";
+            }
+            lucide.createIcons();
+        });
+
+        const samples = {
+            sano: {
+                label: 'Hoja de Melón Sana',
+                boxStyle: 'width: 50%; height: 50%; top: 25%; left: 25%; border-color: #10b981;',
+                labelStyle: 'background-color: #10b981; color: #030712;',
+                status: 'Sano (99% confianza)',
+                recommendation: 'Ninguna acción requerida. Mantener esquema de riego actual.',
+                latency: '14ms'
+            },
+            mildiu: {
+                label: 'Mildiu Polvoriento',
+                boxStyle: 'width: 60%; height: 40%; top: 30%; left: 20%; border-color: #f59e0b;',
+                labelStyle: 'background-color: #f59e0b; color: #030712;',
+                status: 'Mildiu Polvoriento Detectado (96% confianza)',
+                recommendation: 'Aplicar fungicida a base de azufre orgánico de manera localizada.',
+                latency: '24ms'
+            },
+            mosca: {
+                label: 'Mosca Blanca',
+                boxStyle: 'width: 45%; height: 55%; top: 20%; left: 30%; border-color: #ef4444;',
+                labelStyle: 'background-color: #ef4444; color: #ffffff;',
+                status: 'Mosca Blanca Detectada (98% confianza)',
+                recommendation: 'Instalar trampas cromáticas amarillas e incrementar monitoreo del envés de la hoja.',
+                latency: '18ms'
+            }
+        };
+
+        function selectLeaf(type) {
+            // Update active state class on buttons
+            document.querySelectorAll('.leaf-select-btn').forEach(btn => {
+                btn.className = "leaf-select-btn p-2 border border-white/10 text-xs rounded-xl bg-brand-panel hover:bg-white/5 transition-all flex flex-col items-center";
+            });
+            const activeBtn = document.getElementById(`btnLeaf${type.charAt(0).toUpperCase() + type.slice(1)}`);
+            if (activeBtn) {
+                const borderClass = type === 'sano' ? 'border-brand-accentGreen bg-brand-accentGreen/10' : (type === 'mildiu' ? 'border-amber-500 bg-amber-500/10' : 'border-red-500 bg-red-500/10');
+                activeBtn.className = `leaf-select-btn p-2 border ${borderClass} text-xs rounded-xl transition-all flex flex-col items-center`;
+            }
+
+            scanMsg.classList.add('hidden');
+            scanBox.classList.add('hidden');
+
+            const sample = samples[type];
+
+            if (isOffline) {
+                // Instantly diagnose locally
+                perfLatency.innerText = sample.latency;
+                perfLatency.className = "font-mono text-brand-accentGreen font-bold";
+                diagnosticText.innerText = sample.status;
+                actionRec.innerHTML = `<strong>Recomendación:</strong> ${sample.recommendation}`;
+
+                // Position and display box
+                scanBox.style.cssText = sample.boxStyle;
+                boxLabel.innerText = sample.label;
+                boxLabel.style.cssText = sample.labelStyle;
+                scanBox.classList.remove('hidden');
+            } else {
+                // Online simulation (loading delay to simulate cloud latency and bandwidth)
+                loadingOverlay.classList.remove('hidden');
+
+                setTimeout(() => {
+                    loadingOverlay.classList.add('hidden');
+                    perfLatency.innerText = '1,240ms';
+                    perfLatency.className = "font-mono text-amber-500 font-bold";
+                    diagnosticText.innerText = sample.status;
+                    actionRec.innerHTML = `<strong>Recomendación:</strong> ${sample.recommendation}`;
+
+                    scanBox.style.cssText = sample.boxStyle;
+                    boxLabel.innerText = `${sample.label} (Cloud)`;
+                    boxLabel.style.cssText = sample.labelStyle;
+                    scanBox.classList.remove('hidden');
+                }, 1200);
+            }
+        }
+
+        // ROI Calculator Logic
+        const hectaresInput = document.getElementById('hectares');
+        const costInput = document.getElementById('cost');
+        const hectareVal = document.getElementById('hectareVal');
+        const costVal = document.getElementById('costVal');
+        const savedAgro = document.getElementById('savedAgro');
+        const savedLoss = document.getElementById('savedLoss');
+
+        function calculateROI() {
+            const ha = parseInt(hectaresInput.value);
+            const cost = parseInt(costInput.value);
+
+            hectareVal.innerText = `${ha} Ha`;
+            costVal.innerText = `$${cost} USD`;
+
+            // Projections: 35% reduction in agrochemicals
+            const agroSavings = Math.round(ha * cost * 0.35);
+            // Projections: protect crops from 25% average loss (assuming average crop value is 800 USD/ha)
+            const lossAvoided = Math.round(ha * 800 * 0.12);
+
+            savedAgro.innerText = `$${agroSavings.toLocaleString('en-US')} USD`;
+            savedLoss.innerText = `$${lossAvoided.toLocaleString('en-US')} USD`;
+        }
+
+        hectaresInput.addEventListener('input', calculateROI);
+        costInput.addEventListener('input', calculateROI);
+        // Initial run
+        calculateROI();
+
+        // Contact Form Interception
+        const investorForm = document.getElementById('investorForm');
+        const formFeedback = document.getElementById('formFeedback');
+
+        investorForm.addEventListener('submit', (e) => {
+            const isPlaceholder = investorForm.getAttribute('action').includes('placeholder_id');
+            if (isPlaceholder) {
+                e.preventDefault();
+                // Send via mailto fallback
+                const name = document.getElementById('name').value;
+                const company = document.getElementById('company').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+
+                const subject = encodeURIComponent(`Interés de Inversión: Maicao Digital - ${company || name}`);
+                const body = encodeURIComponent(`Hola equipo,\n\nMi nombre es ${name} de ${company || 'inversionista independiente'}.\n\nDetalle:\n${message}\n\nContacto: ${email}`);
+
+                window.location.href = `mailto:jaide.suarez@ejemplo.com?subject=${subject}&body=${body}`;
+
+                formFeedback.classList.remove('hidden');
+                investorForm.reset();
+            }
+        });
+    </script>
+</body>
+
+</html>
